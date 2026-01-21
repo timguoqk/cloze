@@ -1,7 +1,19 @@
 # Cloze
 
-To run LSTM ngram model: `python LSTM_bigram.py`.
+A cloze test implementation using neural network models.
 
-To run AoA model: `python aoa/model.py`.
+## Models
 
-The code requires TF R0.12
+### LSTM N-gram Model
+```bash
+python LSTM_bigram.py
+```
+
+### AoA (Attention-over-Attention) Model
+```bash
+python aoa/model.py
+```
+
+## Requirements
+
+- TensorFlow R0.12
