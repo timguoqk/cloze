@@ -1,0 +1,1255 @@
+{
+  "clozes": [
+    {
+      "id": 0,
+      "parts": [
+        {
+          "t": "Elizabeth clay decided to go home and spend the holiday with her parents. The next day she drove her old car home along the road."
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "she found she got a flat. The a number year old student"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "to stop her car by the side of the road in the winter night and opened the trunk."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "suddenly",
+            "finally",
+            "immediately",
+            "fortunately"
+          ],
+          "answer": "suddenly"
+        },
+        {
+          "choices": [
+            "afforded",
+            "wanted",
+            "allowed",
+            "managed"
+          ],
+          "answer": "managed"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "parts": [
+        {
+          "t": "I grew up in a community called estepona. I was a number when one morning. Dad told me I could drive him into a"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "village called mijas. On condition that I took the car in to be"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "at a nearby garage."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "lonely",
+            "small",
+            "distant",
+            "familiar"
+          ],
+          "answer": "distant"
+        },
+        {
+          "choices": [
+            "kept",
+            "washed",
+            "watched",
+            "serviced"
+          ],
+          "answer": "serviced"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "parts": [
+        {
+          "blank": 0
+        },
+        {
+          "t": "vacation. But was heart broken about"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "several rolls of kodak color film that she had not yet"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "At that moment she was particularly"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "over the loss of the pictures she had shot at our polynesian luau."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "disappointing",
+            "wonderful",
+            "uncomfortable",
+            "important"
+          ],
+          "answer": "wonderful"
+        },
+        {
+          "choices": [
+            "taking",
+            "dropping",
+            "losing",
+            "breaking"
+          ],
+          "answer": "losing"
+        },
+        {
+          "choices": [
+            "developed",
+            "taken",
+            "washed",
+            "loaded"
+          ],
+          "answer": "developed"
+        },
+        {
+          "choices": [
+            "silly",
+            "nervous",
+            "calm",
+            "sad"
+          ],
+          "answer": "sad"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "parts": [
+        {
+          "t": "Never had I eaten spaghetti. And"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "of the grown ups had enough experience to be"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "it. What laughing"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "we had about the"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "respectable method for moving spaghetti from plate to mouth."
+        },
+        {
+          "blank": 4
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "I wanted to write about that."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "none",
+            "one",
+            "some",
+            "neither"
+          ],
+          "answer": "none"
+        },
+        {
+          "choices": [
+            "careful about",
+            "good at",
+            "fond of",
+            "interested in"
+          ],
+          "answer": "good at"
+        },
+        {
+          "choices": [
+            "speeches",
+            "lessons",
+            "sayings",
+            "arguments"
+          ],
+          "answer": "arguments"
+        },
+        {
+          "choices": [
+            "nearly",
+            "naturally",
+            "officially",
+            "socially"
+          ],
+          "answer": "socially"
+        },
+        {
+          "choices": [
+            "especially",
+            "probably",
+            "suddenly",
+            "fortunately"
+          ],
+          "answer": "suddenly"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "parts": [
+        {
+          "t": "—declaring that for a number days this summer he would"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "the care of their four children and all the housework."
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "he didnt even know how to make coffee when he sighed. He was very confident. After a number of the a number days."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "stick to",
+            "set about",
+            "think about",
+            "take over"
+          ],
+          "answer": "take over"
+        },
+        {
+          "choices": [
+            "if",
+            "as",
+            "since",
+            "although"
+          ],
+          "answer": "although"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "parts": [
+        {
+          "t": "Maybe I should"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "I thought as I moved on."
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "I decided to keep going. During the last two laps. I ran"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "and decided not to"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "in track next year. It wouldnt be worth it."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "slow down",
+            "drop out",
+            "go on",
+            "speed up"
+          ],
+          "answer": "drop out"
+        },
+        {
+          "choices": [
+            "therefore",
+            "otherwise",
+            "besides",
+            "however"
+          ],
+          "answer": "however"
+        },
+        {
+          "choices": [
+            "with delight",
+            "with fear",
+            "in pain",
+            "in advance"
+          ],
+          "answer": "in pain"
+        },
+        {
+          "choices": [
+            "play",
+            "arrive",
+            "race",
+            "attend"
+          ],
+          "answer": "race"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "parts": [
+        {
+          "t": "It was raining. I went into a café and asked for a coffee."
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "I was waiting for my drink. I realized that there were other people in the place. But I sensed"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "I saw their bodies. But I couldnt feel their souls"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "their souls belonged to the"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": ".",
+          "glue": true
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "before",
+            "since",
+            "although",
+            "while"
+          ],
+          "answer": "while"
+        },
+        {
+          "choices": [
+            "pain",
+            "loneliness",
+            "sadness",
+            "fear"
+          ],
+          "answer": "loneliness"
+        },
+        {
+          "choices": [
+            "because",
+            "when",
+            "until",
+            "unless"
+          ],
+          "answer": "because"
+        },
+        {
+          "choices": [
+            "home",
+            "world",
+            "net",
+            "cafe"
+          ],
+          "answer": "net"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "parts": [
+        {
+          "t": "I"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "as a child I said something"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "about somebody. And my father said."
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "time you say something unpleasant about somebody else. Its a reflection of you. He explained that if I looked for the best"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "people."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "think",
+            "imagine",
+            "remember",
+            "guess"
+          ],
+          "answer": "remember"
+        },
+        {
+          "choices": [
+            "unnecessary",
+            "unkind",
+            "unimportant",
+            "unusual"
+          ],
+          "answer": "unkind"
+        },
+        {
+          "choices": [
+            "another",
+            "some",
+            "any",
+            "other"
+          ],
+          "answer": "any"
+        },
+        {
+          "choices": [
+            "on",
+            "in",
+            "at",
+            "about"
+          ],
+          "answer": "in"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "parts": [
+        {
+          "t": "Didnt seem"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "enough to hold my new life. But the world changed and I awoke on a train moving across the country. I watched the"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "change from green trees to flat dusty plains to high mountains as I saw strange new plants that"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "mysteries yet to come."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "good",
+            "simple",
+            "big",
+            "proper"
+          ],
+          "answer": "big"
+        },
+        {
+          "choices": [
+            "picture",
+            "ground",
+            "sense",
+            "area"
+          ],
+          "answer": "sense"
+        },
+        {
+          "choices": [
+            "suggested",
+            "solved",
+            "discovered",
+            "explained"
+          ],
+          "answer": "suggested"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "parts": [
+        {
+          "t": "Scott and his four companions were terribly disappointed. When they got to the south pole. They found the norwegians had"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "them in the race to be the first ever to reach it. After"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "the british flag at the pole."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "hit",
+            "fought",
+            "won",
+            "beaten"
+          ],
+          "answer": "beaten"
+        },
+        {
+          "choices": [
+            "growing",
+            "putting",
+            "planting",
+            "laying"
+          ],
+          "answer": "planting"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "parts": [
+        {
+          "t": "Or so we thought."
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "what we discovered later were all the gifts that came out of"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "difficulties. We came to learn that something"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "could happen in a disaster. All over the world people"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "chris so much that letters and postcards poured in every day."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "so",
+            "for",
+            "or",
+            "yet"
+          ],
+          "answer": "yet"
+        },
+        {
+          "choices": [
+            "sharing",
+            "separating",
+            "fearing",
+            "exploiting"
+          ],
+          "answer": "sharing"
+        },
+        {
+          "choices": [
+            "terrible",
+            "similar",
+            "wonderful",
+            "practical"
+          ],
+          "answer": "wonderful"
+        },
+        {
+          "choices": [
+            "wrote for",
+            "cared for",
+            "hoped for",
+            "sent for"
+          ],
+          "answer": "cared for"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "parts": [
+        {
+          "t": "You are near the front line of a battle. Around you shells are exploding. People are shooting from a house behind you. What are you doing there? You arent a soldier. You arent"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "carrying a gun. Youre standing in front of a"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "and youre telling the tv"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "what is happening."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "simply",
+            "really",
+            "merely",
+            "even"
+          ],
+          "answer": "even"
+        },
+        {
+          "choices": [
+            "crowd",
+            "house",
+            "battlefield",
+            "camera"
+          ],
+          "answer": "camera"
+        },
+        {
+          "choices": [
+            "producers",
+            "viewers",
+            "directors",
+            "actors"
+          ],
+          "answer": "viewers"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "parts": [
+        {
+          "t": "The secretary took no notice of them."
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "that the couple would finally become"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "and go away. But they didnt. The secretary finally decided to disturb the president. Though"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "A few minutes later. The president walked towards the couple with a"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "face."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "hoping",
+            "finding",
+            "realizing",
+            "imagining"
+          ],
+          "answer": "hoping"
+        },
+        {
+          "choices": [
+            "surprised",
+            "disappointed",
+            "worried",
+            "troubled"
+          ],
+          "answer": "troubled"
+        },
+        {
+          "choices": [
+            "hopelessly",
+            "carefully",
+            "unexpectedly",
+            "unwillingly"
+          ],
+          "answer": "carefully"
+        },
+        {
+          "choices": [
+            "pleasant",
+            "funny",
+            "cold",
+            "sad"
+          ],
+          "answer": "cold"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "parts": [
+        {
+          "t": "One afternoon I was sitting at my favorite table in a restaurant. Waiting for the food I had ordered to arrive. Suddenly I"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "that a man sitting at a table near the window kept glancing in my direction."
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "he knew me."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "knew",
+            "understood",
+            "noticed",
+            "recognized"
+          ],
+          "answer": "noticed"
+        },
+        {
+          "choices": [
+            "since",
+            "even if",
+            "though",
+            "as if"
+          ],
+          "answer": "as if"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "parts": [
+        {
+          "t": "Learning to accept. I learned how to accept life as it is from my father."
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "He did not teach me acceptance when he was strong and healthy but rather when he was"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "and ill. My father was"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "a strong man who loved being active."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "afterwards",
+            "therefore",
+            "however",
+            "meanwhile"
+          ],
+          "answer": "however"
+        },
+        {
+          "choices": [
+            "tired",
+            "weak",
+            "poor",
+            "slow"
+          ],
+          "answer": "weak"
+        },
+        {
+          "choices": [
+            "already",
+            "still",
+            "only",
+            "once"
+          ],
+          "answer": "once"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "parts": [
+        {
+          "t": "November NUM—less than a number days after he had"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "collingwood. Most of the officials had gone to bed"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "But the secretary was still"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "in the famous board room. Lapenotiere hurried in and"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "the report with the simple words."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "seen",
+            "found",
+            "told",
+            "left"
+          ],
+          "answer": "left"
+        },
+        {
+          "choices": [
+            "long before",
+            "long ago",
+            "before long",
+            "long after"
+          ],
+          "answer": "long before"
+        },
+        {
+          "choices": [
+            "on leave",
+            "on business",
+            "at work",
+            "at sea"
+          ],
+          "answer": "at work"
+        },
+        {
+          "choices": [
+            "took over",
+            "handed over",
+            "gave out",
+            "turned out"
+          ],
+          "answer": "handed over"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "parts": [
+        {
+          "t": "I know I should have told the headmaster at the time. That was my real"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "He had gone out of the study for some"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "Leaving me alone. In his absence I looked to see"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "was on his desk."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "plan",
+            "fault",
+            "grade",
+            "luck"
+          ],
+          "answer": "fault"
+        },
+        {
+          "choices": [
+            "reason",
+            "course",
+            "example",
+            "vacation"
+          ],
+          "answer": "reason"
+        },
+        {
+          "choices": [
+            "this",
+            "which",
+            "that",
+            "what"
+          ],
+          "answer": "what"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "parts": [
+        {
+          "t": "While the store owner"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "whether they were. Good for it. I knew black youths just like me who were"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "like thieves by the store clerk each time they went into a grocery. My family was"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "We paid our debts."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "guessed",
+            "suspected",
+            "questioned",
+            "figured"
+          ],
+          "answer": "questioned"
+        },
+        {
+          "choices": [
+            "watched",
+            "caught",
+            "dismissed",
+            "accused"
+          ],
+          "answer": "watched"
+        },
+        {
+          "choices": [
+            "generous",
+            "honest",
+            "friendly",
+            "modest"
+          ],
+          "answer": "honest"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "parts": [
+        {
+          "t": "Dark clouds"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "across the sky. He could smell the rain coming. And it did."
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": ".",
+          "glue": true
+        },
+        {
+          "t": "The lightning flashed through the clouds. Nearly"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "raul. The thunder was so loud that he buried his"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "in his hands and rubbed his eyes."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "dropped",
+            "fell",
+            "rolled",
+            "covered"
+          ],
+          "answer": "rolled"
+        },
+        {
+          "choices": [
+            "suddenly",
+            "strongly",
+            "quickly",
+            "hardly"
+          ],
+          "answer": "suddenly"
+        },
+        {
+          "choices": [
+            "beating",
+            "blinding",
+            "burning",
+            "touching"
+          ],
+          "answer": "blinding"
+        },
+        {
+          "choices": [
+            "nose",
+            "hair",
+            "neck",
+            "head"
+          ],
+          "answer": "head"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "parts": [
+        {
+          "t": "The young nurse"
+        },
+        {
+          "blank": 0
+        },
+        {
+          "t": "by his bed smiled so"
+        },
+        {
+          "blank": 1
+        },
+        {
+          "t": "that the little boy smiled back. He"
+        },
+        {
+          "blank": 2
+        },
+        {
+          "t": "to be afraid. The young nurse was may paxton"
+        },
+        {
+          "blank": 3
+        },
+        {
+          "t": "was deaf. May paxton graduated"
+        },
+        {
+          "blank": 4
+        },
+        {
+          "t": "the missouri school for the deaf near the year a number."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "standing",
+            "jumping",
+            "lying",
+            "crying"
+          ],
+          "answer": "jumping"
+        },
+        {
+          "choices": [
+            "shyly",
+            "sadly",
+            "cheerfully",
+            "weakly"
+          ],
+          "answer": "shyly"
+        },
+        {
+          "choices": [
+            "continued",
+            "began",
+            "stopped",
+            "forgot"
+          ],
+          "answer": "began"
+        },
+        {
+          "choices": [
+            "for",
+            "so",
+            "and",
+            "but"
+          ],
+          "answer": "but"
+        },
+        {
+          "choices": [
+            "as",
+            "from",
+            "with",
+            "in"
+          ],
+          "answer": "in"
+        }
+      ]
+    }
+  ]
+}

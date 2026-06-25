@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cloze — an interactive quiz where you guess the missing word in a passage."
+    />
+    <title>Cloze · Guess the missing word</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#choices">Skip to choices</a>
+
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">▢</span>
+          <div class="brand-text">
+            <h1>Cloze</h1>
+            <p class="tagline">Guess the missing word.</p>
+          </div>
+        </div>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <section class="card" aria-live="polite">
+        <!-- Loading state -->
+        <div id="loading" class="state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading passages…</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="error" class="state hidden" role="alert">
+          <p class="state-title">Couldn't load the quiz data.</p>
+          <p class="state-sub" id="error-detail"></p>
+          <button id="retry" class="btn btn-primary" type="button">
+            Try again
+          </button>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz" class="hidden">
+          <div class="meta-row">
+            <span id="passage-pos" class="meta-chip">Passage 1 of 20</span>
+            <span id="blank-pos" class="meta-chip">Blank 1 of 3</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+
+          <p id="passage" class="passage" aria-label="Passage with blanks"></p>
+
+          <div
+            id="choices"
+            class="choices"
+            role="group"
+            aria-label="Answer choices"
+          ></div>
+
+          <!-- Passage-complete panel -->
+          <div id="complete" class="complete hidden">
+            <p class="complete-score" id="complete-score"></p>
+            <p class="complete-sub" id="complete-sub"></p>
+            <button id="next-passage" class="btn btn-primary" type="button">
+              Next passage →
+            </button>
+          </div>
+
+          <div class="controls">
+            <button id="reveal" class="btn btn-ghost" type="button">
+              Skip · reveal answer
+            </button>
+            <button id="restart" class="btn btn-ghost" type="button">
+              ↺ Restart &amp; shuffle
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="scorebar" id="scorebar" aria-label="Running score">
+        <div class="score-item">
+          <span class="score-num" id="score-correct">0</span>
+          <span class="score-label">correct</span>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-item">
+          <span class="score-num" id="score-attempted">0</span>
+          <span class="score-label">attempted</span>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-item">
+          <span class="score-num" id="score-accuracy">—</span>
+          <span class="score-label">accuracy</span>
+        </div>
+      </aside>
+
+      <footer class="footer">
+        <span>Keys <kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>Enter</kbd> next</span>
+        <span class="dot">·</span>
+        <span
+          >Data from the
+          <a
+            href="https://github.com/timguoqk/cloze"
+            target="_blank"
+            rel="noopener noreferrer"
+            >cloze dataset</a
+          ></span
+        >
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
