@@ -10,7 +10,7 @@ def convert_clozes():
 
     with open('clozes', 'rb') as f:
         clozes = pickle.load(f)
-    writer = tf.python_io.TFRecordWriter('./clozes.tfrecords')
+    writer = tf.io.TFRecordWriter('./clozes.tfrecords')
     for article in clozes:
         blank_loc = [i for i, x in enumerate(article['text_v']) if x == BLANK]
         for num_b, b in enumerate(blank_loc):
@@ -36,7 +36,7 @@ def convert_books():
 
     with open('more_generated_clozes', 'rb') as f:
         clozes = pickle.load(f)
-    writer = tf.python_io.TFRecordWriter('./books.tfrecords')
+    writer = tf.io.TFRecordWriter('./books.tfrecords')
     for article in clozes:
         blank_loc = [i for i, x in enumerate(article['text_v']) if x == BLANK]
         print(len(blank_loc))
