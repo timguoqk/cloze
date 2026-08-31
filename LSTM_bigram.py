@@ -1,47 +1,54 @@
+import argparse
 import numpy as np
 import tensorflow as tf
-from tensorflow.contrib.tensorboard.plugins import projector
 import time
 import pickle
 
-FLAGS = tf.app.flags.FLAGS
 NUM_CLOZES = 14
 NUM_TRAINING_CLOZES = 127 - 14 + 15
 
+PARSER = argparse.ArgumentParser(
+    description='Bidirectional LSTM n-gram model for cloze completion.')
+
 # Model Parameters
-tf.app.flags.DEFINE_integer(
-    'num_steps', 1, 'Number of unrolled steps before backprop.')
-tf.app.flags.DEFINE_integer('embedding_size', 50, 'Size of the Embeddings.')
-tf.app.flags.DEFINE_integer('hidden_size', 256, 'Size of the LSTM Layer.')
+PARSER.add_argument('--num_steps', type=int, default=1,
+                    help='Number of unrolled steps before backprop.')
+PARSER.add_argument('--embedding_size', type=int, default=50,
+                    help='Size of the Embeddings.')
+PARSER.add_argument('--hidden_size', type=int, default=256,
+                    help='Size of the LSTM Layer.')
 
 # Training Parameters
-tf.app.flags.DEFINE_integer('num_epochs', 2, 'Number of Training Epochs.')
-tf.app.flags.DEFINE_integer(
-    'batch_size', 20, 'Size of a batch (for training).')
-tf.app.flags.DEFINE_float('learning_rate', 1e-4,
-                          'Learning rate for Adam Optimizer.')
-tf.app.flags.DEFINE_float(
-    'dropout_prob', 0.7, 'Keep probability, for dropout.')
-tf.app.flags.DEFINE_integer(
-    'eval_every', 20000, 'Print statistics every eval_every words.')
-tf.app.flags.DEFINE_integer(
-    'num_lstm', 4, 'Number of LSTM layers.')
+PARSER.add_argument('--num_epochs', type=int, default=2,
+                    help='Number of Training Epochs.')
+PARSER.add_argument('--batch_size', type=int, default=20,
+                    help='Size of a batch (for training).')
+PARSER.add_argument('--learning_rate', type=float, default=1e-4,
+                    help='Learning rate for Adam Optimizer.')
+PARSER.add_argument('--dropout_prob', type=float, default=0.7,
+                    help='Keep probability, for dropout.')
+PARSER.add_argument('--eval_every', type=int, default=20000,
+                    help='Print statistics every eval_every words.')
+PARSER.add_argument('--num_lstm', type=int, default=4,
+                    help='Number of LSTM layers.')
+
+FLAGS, _ = PARSER.parse_known_args()
 
 
-def variable_summaries(var, name):
+def variable_summaries(var, name, step):
     """Attach a lot of summaries to a Tensor."""
     with tf.name_scope('summaries'):
         mean = tf.reduce_mean(var)
-        tf.scalar_summary('mean/' + name, mean)
+        tf.summary.scalar('mean/' + name, mean, step=step)
         with tf.name_scope('stddev'):
             stddev = tf.sqrt(tf.reduce_mean(tf.square(var - mean)))
-        tf.scalar_summary('stddev/' + name, stddev)
-        tf.scalar_summary('max/' + name, tf.reduce_max(var))
-        tf.scalar_summary('min/' + name, tf.reduce_min(var))
-        tf.histogram_summary(name, var)
+        tf.summary.scalar('stddev/' + name, stddev, step=step)
+        tf.summary.scalar('max/' + name, tf.reduce_max(var), step=step)
+        tf.summary.scalar('min/' + name, tf.reduce_min(var), step=step)
+        tf.summary.histogram(name, var, step=step)
 
 
-class BiRNN():
+class BiRNN(tf.keras.Model):
     def __init__(self, vocab_size, embedding_size, num_steps, hidden_size,
                  batch_size, learning_rate):
         """
@@ -55,28 +62,20 @@ class BiRNN():
         :param batch_size: Batch size (for training).
         :param learning_rate: Learning rate for Adam Optimizer
         """
+        super().__init__()
         self.vocab_size, self.embedding_size = vocab_size, embedding_size
         self.hidden, self.num_steps = hidden_size, num_steps
         self.bsz, self.learning_rate = batch_size, learning_rate
-        # Setup Placeholders
-        self.X = tf.placeholder(tf.int32, shape=[None, 5 * self.num_steps])
-        self.Y = tf.placeholder(tf.int32, shape=[None, self.num_steps])
-        self.keep_prob = tf.placeholder(tf.float32)
+
+        # (Variable, name) pairs, for the Tensorboard summaries. Stands in for
+        # the graph collection that tf.merge_all_summaries() used to walk.
+        self.summarized = []
 
         # Instantiate Network Weights
         self.instantiate_weights()
 
-        # Build the Inference Graph
-        self.logits, self.final_states = self.inference()
-
-        # Build the Loss Computation
-        self.loss_val = self.loss()
-
         # Build the Training Operation
-        self.train_op = self.train()
-
-        # Summaries for Tensorboard
-        self.summaries = tf.merge_all_summaries()
+        self.optimizer = tf.keras.optimizers.Adam(self.learning_rate)
 
     def instantiate_weights(self):
         # Embedding Matrix
@@ -84,19 +83,31 @@ class BiRNN():
             [self.vocab_size, self.embedding_size], 'Embedding')
 
         # LSTM Cells
-        # self.fw_cell = tf.nn.rnn_cell.LSTMCell(self.hidden)
-        # self.bw_cell = tf.nn.rnn_cell.LSTMCell(self.hidden)
+        # self.fw_cell = tf.keras.layers.LSTMCell(self.hidden)
+        # self.bw_cell = tf.keras.layers.LSTMCell(self.hidden)
 
-        self.fw_lstm_cell = tf.nn.rnn_cell.LSTMCell(self.hidden)
-        self.bw_lstm_cell = tf.nn.rnn_cell.LSTMCell(self.hidden)
+        self.fw_cell = tf.keras.layers.StackedRNNCells(
+            [tf.keras.layers.LSTMCell(self.hidden)
+             for _ in range(FLAGS.num_lstm)])
+        self.bw_cell = tf.keras.layers.StackedRNNCells(
+            [tf.keras.layers.LSTMCell(self.hidden)
+             for _ in range(FLAGS.num_lstm)])
 
-        self.fw_cell = tf.nn.rnn_cell.MultiRNNCell(
-            [self.fw_lstm_cell] * FLAGS.num_lstm)
-        self.bw_cell = tf.nn.rnn_cell.MultiRNNCell(
-            [self.bw_lstm_cell] * FLAGS.num_lstm)
+        # zero_output_for_mask reproduces what dynamic_rnn did with a
+        # sequence_length: zero the outputs past the length, but freeze
+        # (rather than zero) the state.
+        self.fw_rnn = tf.keras.layers.RNN(
+            self.fw_cell, return_sequences=True, return_state=True,
+            zero_output_for_mask=True)
+        self.bw_rnn = tf.keras.layers.RNN(
+            self.bw_cell, return_sequences=True, return_state=True,
+            zero_output_for_mask=True, go_backwards=True)
 
-        self.initial_state_fw = self.fw_cell.zero_state(self.bsz, tf.float32)
-        self.initial_state_bw = self.bw_cell.zero_state(self.bsz, tf.float32)
+        # A list of [c, h] pairs, one per stacked layer, as zero_state gave.
+        self.initial_state_fw = list(self.fw_cell.get_initial_state(
+            batch_size=self.bsz, dtype=tf.float32))
+        self.initial_state_bw = list(self.bw_cell.get_initial_state(
+            batch_size=self.bsz, dtype=tf.float32))
 
         # Softmax Output
         self.softmax_w = self.weight_variable(
@@ -108,66 +119,95 @@ class BiRNN():
         self.bm_w = self.weight_variable([self.bsz * 5, self.bsz], 'BM_Weight')
         self.bm_b = self.weight_variable([self.bsz], 'BM_Bias')
 
-    def inference(self):
+    def call(self, x, initial_state_fw, initial_state_bw, keep_prob):
         """
-        Build the inference computation graph for the model, going
-        from the input to the output logits (before final softmax
-        activation).
+        Run the inference computation for the model, going from the input to
+        the output logits (before final softmax activation).
 
         :return Tuple of 2D Logits Tensor [bsz * steps, vocab],
-        and Final State [num_layers]
+        and Final States (forward, backward)
         """
         # Feed input through the Embedding Layer, Dropout.
         # Shape [bsz, steps, hidden]
-        emb = tf.nn.embedding_lookup(self.E, self.X)
-        drop_emb = tf.nn.dropout(emb, self.keep_prob)
+        emb = tf.nn.embedding_lookup(self.E, x)
+        drop_emb = tf.nn.dropout(emb, rate=1 - keep_prob)
 
         # TODO: ask TA
-        sequence_len = np.ones(self.bsz)
-        # Feed input through dynamic_rnn
+        sequence_len = tf.ones([self.bsz], dtype=tf.int32)
+        mask = tf.sequence_mask(sequence_len, 5 * self.num_steps)
+        # Feed input through the two RNNs
         # Shape [bsz, steps, hidden]
-        outs, f_states = tf.nn.bidirectional_dynamic_rnn(
-            self.fw_cell, self.bw_cell, drop_emb,
-            sequence_length=sequence_len,
-            initial_state_fw=self.initial_state_fw,
-            initial_state_bw=self.initial_state_bw)
+        out_fw, *f_states_fw = self.fw_rnn(
+            drop_emb, mask=mask, initial_state=initial_state_fw)
+        out_bw, *f_states_bw = self.bw_rnn(
+            drop_emb, mask=mask, initial_state=initial_state_bw)
+        # go_backwards leaves the outputs in reverse time order; put them back
+        # the way bidirectional_dynamic_rnn handed them over.
+        out_bw = tf.reverse(out_bw, axis=[1])
         # Reshape the outputs into a single 2D Tensor
         # Shape [bsz * steps, 2 * hidden]
         outputs = tf.transpose(tf.reshape(
-            tf.concat(0, outs), [-1, 2 * self.hidden]))
+            tf.concat([out_fw, out_bw], axis=0), [-1, 2 * self.hidden]))
 
         corrected = tf.transpose(tf.matmul(outputs, self.bm_w) + self.bm_b)
 
         # Feed through final layer, compute logits
         logits = tf.matmul(corrected, self.softmax_w) + \
             self.softmax_b   # Shape [bsz * steps, vocab]
-        return logits, f_states
+        return logits, (f_states_fw, f_states_bw)
 
-    def loss(self):
-        seq_loss = tf.nn.seq2seq.sequence_loss_by_example(
-            [self.logits],
-            [tf.reshape(self.Y, [-1])],
-            [tf.ones([self.bsz * self.num_steps])])
+    def loss(self, logits, y):
+        """
+        Masked sparse softmax cross entropy, standing in for the removed
+        tf.nn.seq2seq.sequence_loss_by_example. That op summed the weighted
+        per-word cross entropy and divided by the total weight; with a single
+        timestep and unit weights the division is a no-op.
+        """
+        targets = tf.reshape(y, [-1])
+        weights = tf.ones([self.bsz * self.num_steps])
+        crossent = tf.nn.sparse_softmax_cross_entropy_with_logits(
+            labels=targets, logits=logits)
+        seq_loss = crossent * weights / (weights + 1e-12)
         loss = tf.reduce_sum(seq_loss) / self.bsz
-        tf.scalar_summary('loss', loss)
         return loss
 
-    def train(self):
-        optimizer = tf.train.AdamOptimizer(self.learning_rate)
-        return optimizer.minimize(self.loss_val)
+    @tf.function
+    def train_step(self, x, y, initial_state_fw, initial_state_bw, keep_prob):
+        """
+        Run one gradient update. The loss is the one computed before the
+        update, matching the old (loss_val, train_op) fetch pair.
+        """
+        with tf.GradientTape() as tape:
+            logits, final_states = self(
+                x, initial_state_fw, initial_state_bw, keep_prob)
+            loss = self.loss(logits, y)
+        gradients = tape.gradient(loss, self.trainable_variables)
+        self.optimizer.apply_gradients(zip(gradients, self.trainable_variables))
+        return loss, final_states
 
-    @staticmethod
-    def weight_variable(shape, name):
-        initial = tf.truncated_normal(shape, stddev=0.1)
+    @tf.function
+    def test_step(self, x, y, initial_state_fw, initial_state_bw, keep_prob):
+        """Run the forward pass only, fetching the logits and the loss."""
+        logits, final_states = self(
+            x, initial_state_fw, initial_state_bw, keep_prob)
+        return logits, self.loss(logits, y), final_states
+
+    def write_summaries(self, loss, step):
+        """Write everything tf.merge_all_summaries() used to collect."""
+        for var, name in self.summarized:
+            variable_summaries(var, name, step)
+        tf.summary.scalar('loss', loss, step=step)
+
+    def weight_variable(self, shape, name):
+        initial = tf.random.truncated_normal(shape, stddev=0.1)
         var = tf.Variable(initial, name=name)
-        variable_summaries(var, name)
+        self.summarized.append((var, name))
         return var
 
-    @staticmethod
-    def bias_variable(shape, name):
+    def bias_variable(self, shape, name):
         initial = tf.constant(0.1, shape=shape)
         var = tf.Variable(initial, name=name)
-        variable_summaries(var, name)
+        self.summarized.append((var, name))
         return var
 
 
@@ -187,8 +227,9 @@ def read_127jian14_cloze(i):
 
 
 def read_training_cloze(i):
-    if i <= 127:
+    if i < len(clozes_data):
         return read_127jian14_cloze(i)
+    i -= len(clozes_data)
     x = np.array(training_clozes_data[i]['text_v'][:-1], dtype=int)
     y = np.array(training_clozes_data[i]['text_v'][1:], dtype=int)
     choices = training_clozes_data[i]['choices_v']
@@ -215,23 +256,23 @@ def read_training():
 
 
 test_step_counter = 0
+train_step_counter = 0
 
 
-def test(birnn, sess, saved_trace=False):
+def test(birnn, saved_trace=False):
     global test_step_counter
     # Evaluate Test Perplexity
     test_loss, test_iters, total_correct, total_blanks = 0., 0, 0., 0
     d = {}  # error test
     for i in range(NUM_CLOZES):
         x, y, choices, keys = read_cloze(i)
-        state_fw, state_bw = sess.run(
-            [birnn.initial_state_fw, birnn.initial_state_bw])
+        state_fw, state_bw = birnn.initial_state_fw, birnn.initial_state_bw
         blank_i = 0
         count_i = 0
         for s, e in zip(range(0, len(x - ex_bsz), ex_bsz),
                         range(ex_bsz, len(x), ex_bsz)):
-            # Build the Feed Dictionary, with inputs, outputs, dropout
-            # probability, and states.
+            # Build the inputs and outputs for this window, and carry the
+            # states over from the previous one.
             newx = x[s:e]
             #print (np.shape(newx))
             #print (newx)
@@ -245,29 +286,17 @@ def test(birnn, sess, saved_trace=False):
                     newx = np.append(newx, x[s:e][batch])
                     newx = np.append(newx, x[s:e][batch])
             #print (newx)
-            feed_dict = {birnn.X: newx.reshape(bsz, 5 * steps),
-                         birnn.Y: y[s:e].reshape(bsz, steps),
-                         birnn.keep_prob: FLAGS.dropout_prob,
-                         birnn.initial_state_fw[0]: state_fw[0],
-                         birnn.initial_state_bw[0]: state_bw[0]}
             #print ("gets here")
             # Fetch the logits, loss, and final state
-            run_options = tf.RunOptions(trace_level=tf.RunOptions.FULL_TRACE)
-            run_metadata = tf.RunMetadata()
+            logits, curr_loss, (state_fw, state_bw) = birnn.test_step(
+                tf.constant(newx.reshape(bsz, 5 * steps), dtype=tf.int32),
+                tf.constant(y[s:e].reshape(bsz, steps), dtype=tf.int32),
+                state_fw, state_bw, FLAGS.dropout_prob)
+            logits, curr_loss = logits.numpy(), float(curr_loss)
             if s % 200 == 0:
-                logits, curr_loss, (state_fw, state_bw), summaries = sess.run([
-                    birnn.logits, birnn.loss_val, birnn.final_states,
-                    birnn.summaries],
-                    feed_dict=feed_dict,
-                    options=run_options,
-                    run_metadata=run_metadata)
-                test_writer.add_summary(summaries)
-            else:
-                logits, curr_loss, (state_fw, state_bw) = sess.run([
-                    birnn.logits, birnn.loss_val, birnn.final_states],
-                    feed_dict=feed_dict,
-                    options=run_options,
-                    run_metadata=run_metadata)
+                with test_writer.as_default():
+                    birnn.write_summaries(curr_loss, test_step_counter)
+                test_step_counter += 1
             for batch in range(bsz):
                 if y[s:e][batch] == vocab['BLANK']:
                     choices_d = {j: logits[batch][j]
@@ -318,99 +347,69 @@ with open('more_generated_clozes', 'rb') as f:
 
 # Main Training Block
 if __name__ == "__main__":
-    # Launch Tensorflow Session
-    print('Launching Tensorflow Session')
-    with tf.Session() as sess:
-        # Instantiate Model
-        birnn = BiRNN(len(vocab), FLAGS.embedding_size, FLAGS.num_steps,
-                      FLAGS.hidden_size, FLAGS.batch_size,
-                      FLAGS.learning_rate)
+    print('Building the model')
+    # Instantiate Model
+    birnn = BiRNN(len(vocab), FLAGS.embedding_size, FLAGS.num_steps,
+                  FLAGS.hidden_size, FLAGS.batch_size,
+                  FLAGS.learning_rate)
 
-        # Tensorboard writers
-        train_writer = tf.train.SummaryWriter(
-            './tensorboard/train', sess.graph)
-        test_writer = tf.train.SummaryWriter('./tensorboard/test', sess.graph)
+    # Tensorboard writers
+    train_writer = tf.summary.create_file_writer('./tensorboard/train')
+    test_writer = tf.summary.create_file_writer('./tensorboard/test')
 
-        # Visualize embeddings
-        saver = tf.train.Saver()
-        # config = projector.ProjectorConfig()
-        # config.model_checkpoint_path = './model.ckpt'
-        # # You can add multiple embeddings. Here we add only one.
-        # embedding = config.embeddings.add()
-        # embedding.tensor_name = birnn.E.name
-        # # Link this tensor to its metadata file (e.g. labels).
-        # embedding.metadata_path = './vocab.csv'
-        # # Saves a configuration file that TensorBoard will read during startup.
-        # projector.visualize_embeddings(train_writer, config)
+    # Checkpointing
+    saver = tf.train.Checkpoint(model=birnn, optimizer=birnn.optimizer)
 
-        # Initialize all Variables
-        sess.run(tf.initialize_all_variables())
+    # Start Training
+    x, y = read_training()
+    for epoch in range(FLAGS.num_epochs):
+        for i in range(NUM_TRAINING_CLOZES):
+            x, y, choices, keys = read_training_cloze(i)
+            loss, iters, start_time = 0., 0, time.time()
+            state_fw, state_bw = birnn.initial_state_fw, birnn.initial_state_bw
+            blank_i = 0
+            count_i = 0
+            for start, end in zip(range(0, len(x) - ex_bsz, ex_bsz),
+                                  range(ex_bsz, len(x), ex_bsz)):
 
-        # Start Training
-        x, y = read_training()
-        for epoch in range(FLAGS.num_epochs):
-            for i in range(NUM_TRAINING_CLOZES):
-                x, y, choices, keys = read_training_cloze(i)
-                loss, iters, start_time = 0., 0, time.time()
-                state_fw, state_bw = sess.run(
-                    [birnn.initial_state_fw, birnn.initial_state_bw])
-                blank_i = 0
-                count_i = 0
-                for start, end in zip(range(0, len(x) - ex_bsz, ex_bsz),
-                                      range(ex_bsz, len(x), ex_bsz)):
+                # Build the inputs and outputs for this window, and carry the
+                # states over from the previous one.
 
-                    # Build the Feed Dictionary, with inputs, outputs, dropout
-                    # probability, and states.
-
-                    newx = x[start:end]
-                    for batch in range(bsz):
-                        if x[start:end][batch] == vocab['BLANK']:
-                            newx = np.append(newx, choices[count_i])
-                            count_i += 1
-                        else:
-                            newx = np.append(newx, x[start:end][batch])
-                            newx = np.append(newx, x[start:end][batch])
-                            newx = np.append(newx, x[start:end][batch])
-                            newx = np.append(newx, x[start:end][batch])
-                    feed_dict = {birnn.X: newx.reshape(bsz, 5 * steps),
-                                 birnn.Y: y[start:end].reshape(bsz, steps),
-                                 birnn.keep_prob: FLAGS.dropout_prob,
-                                 birnn.initial_state_fw[0]: state_fw[0],
-                                 birnn.initial_state_bw[0]: state_bw[0]}
-
-                    # Run the training operation with the Feed Dictionary,
-                    # fetch loss and update state.
-                    if start % 200 == 0:
-                        run_options = tf.RunOptions(
-                            trace_level=tf.RunOptions.FULL_TRACE)
-                        run_metadata = tf.RunMetadata()
-
-                        curr_loss, _, (state_fw, state_bw), summaries = sess.run([
-                            birnn.loss_val, birnn.train_op,
-                            birnn.final_states, birnn.summaries],
-                            feed_dict=feed_dict,
-                            options=run_options,
-                            run_metadata=run_metadata)
-
-                        train_writer.add_summary(summaries)
+                newx = x[start:end]
+                for batch in range(bsz):
+                    if x[start:end][batch] == vocab['BLANK']:
+                        newx = np.append(newx, choices[count_i])
+                        count_i += 1
                     else:
-                        curr_loss, _, (state_fw, state_bw) = sess.run([
-                            birnn.loss_val, birnn.train_op,
-                            birnn.final_states],
-                            feed_dict=feed_dict)
-                    # Update counters
-                    loss, iters = loss + curr_loss, iters + steps
+                        newx = np.append(newx, x[start:end][batch])
+                        newx = np.append(newx, x[start:end][batch])
+                        newx = np.append(newx, x[start:end][batch])
+                        newx = np.append(newx, x[start:end][batch])
 
-                    # Print Evaluation Statistics
-                    if start % FLAGS.eval_every == 0:
-                        print('Epoch {} Words {}>{} Perplexity: {}. {} seconds'
-                              .format(epoch, start, end, np.exp(loss / iters),
-                                      time.time() - start_time))
-                        loss, iters = 0.0, 0
-                        test(birnn, sess)
-                        saver.save(sess, 'model.ckpt')
-        saver.save(sess, 'model.ckpt')
-        test(birnn, sess, saved_trace=True)
+                # Run the training operation, fetch loss and update state.
+                curr_loss, (state_fw, state_bw) = birnn.train_step(
+                    tf.constant(newx.reshape(bsz, 5 * steps), dtype=tf.int32),
+                    tf.constant(y[start:end].reshape(bsz, steps),
+                                dtype=tf.int32),
+                    state_fw, state_bw, FLAGS.dropout_prob)
+                curr_loss = float(curr_loss)
+                if start % 200 == 0:
+                    with train_writer.as_default():
+                        birnn.write_summaries(curr_loss, train_step_counter)
+                train_step_counter += 1
+                # Update counters
+                loss, iters = loss + curr_loss, iters + steps
 
-        train_writer.close()
-        test_writer.close()
+                # Print Evaluation Statistics
+                if start % FLAGS.eval_every == 0:
+                    print('Epoch {} Words {}>{} Perplexity: {}. {} seconds'
+                          .format(epoch, start, end, np.exp(loss / iters),
+                                  time.time() - start_time))
+                    loss, iters = 0.0, 0
+                    test(birnn)
+                    saver.write('./model.ckpt')
+    saver.write('./model.ckpt')
+    test(birnn, saved_trace=True)
+
+    train_writer.close()
+    test_writer.close()

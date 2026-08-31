@@ -1,0 +1,4 @@
+# Verified on CPython 3.11.
+numpy==1.26.4
+tensorboard==2.15.2
+tensorflow==2.15.1
