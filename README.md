@@ -1,7 +1,9 @@
 # Cloze
 
-To run LSTM ngram model: `python LSTM_bigram.py`.
+A rather tidy little project for cloze tests, if we do say so ourselves.
 
-To run AoA model: `python aoa/model.py`.
+Fancy running the LSTM n-gram model? Pop open a terminal and give this a whirl: `python LSTM_bigram.py`.
 
-The code requires TF R0.12
+Should you prefer the AoA model instead, it's simply: `python aoa/model.py`.
+
+Do be advised the code requires TensorFlow R0.12 — anything newer and it'll throw a proper wobbly. Terribly sorry about that. Right then, off you go — and do put the kettle on whilst it trains.
