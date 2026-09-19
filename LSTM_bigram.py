@@ -252,9 +252,11 @@ def test(birnn, sess, saved_trace=False):
                          birnn.initial_state_bw[0]: state_bw[0]}
             #print ("gets here")
             # Fetch the logits, loss, and final state
-            run_options = tf.RunOptions(trace_level=tf.RunOptions.FULL_TRACE)
-            run_metadata = tf.RunMetadata()
             if s % 200 == 0:
+                run_options = tf.RunOptions(
+                    trace_level=tf.RunOptions.FULL_TRACE)
+                run_metadata = tf.RunMetadata()
+
                 logits, curr_loss, (state_fw, state_bw), summaries = sess.run([
                     birnn.logits, birnn.loss_val, birnn.final_states,
                     birnn.summaries],
@@ -265,9 +267,7 @@ def test(birnn, sess, saved_trace=False):
             else:
                 logits, curr_loss, (state_fw, state_bw) = sess.run([
                     birnn.logits, birnn.loss_val, birnn.final_states],
-                    feed_dict=feed_dict,
-                    options=run_options,
-                    run_metadata=run_metadata)
+                    feed_dict=feed_dict)
             for batch in range(bsz):
                 if y[s:e][batch] == vocab['BLANK']:
                     choices_d = {j: logits[batch][j]
